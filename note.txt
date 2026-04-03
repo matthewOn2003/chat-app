@@ -1,0 +1,45 @@
+# step when first install
+rm -rf node_modules package-lock.json .next
+OR
+rd /s /q node_modules
+rd /s /q .next
+del package-lock.json
+
+npm install
+
+# 安装 tree
+npm install -g tree-node-cli
+
+# 生成目前结构图（在 my-app 目录）
+treee -L 3 -I "node_modules|.next|.git" > project-map.txt
+
+推荐库：Zustand + Lucide React + React-Virtuoso + date-fns + Framer Motion
+# directory
+chat-app/
+├── my-app/
+│   ├── app/                    # 视图层
+│   │   ├── (main)/             # 主界面
+│   │   │   ├── [chatId]/       # 具体的对话页面
+│   │   │   └── page.tsx        # 欢迎页/会话列表占位
+│   │   └── layout.tsx          # 左右分栏布局 (Sidebar + ChatWindow)
+│   ├── components/             # 组件层 (解耦：逻辑与气泡 UI 分离)
+│   │   ├── chat/               # 【核心】聊天室组件
+│   │   │   ├── MessageList.tsx # 虚拟滚动消息列表
+│   │   │   ├── MessageInput.tsx# 文本框 (支持 Alt+Enter 换行)
+│   │   │   └── ChatBubble.tsx  # 消息气泡 (区分自己/对方)
+│   │   ├── sidebar/            # 会话管理
+│   │   │   ├── ContactItem.tsx # 单个联系人/群组
+│   │   │   └── SearchBar.tsx   # 搜索联系人
+│   │   └── ui/                 # 原子级 UI (Avatar, Badge, ScrollArea)
+│   ├── hooks/                  # 逻辑抽象层
+│   │   ├── useChatScroll.ts    # 【关键】控制消息置底、新消息弹回逻辑
+│   │   └── useChatActions.ts   # 封装消息发送、撤回、已读逻辑
+│   ├── store/                  # 状态管理中心
+│   │   ├── useChatStore.ts     # 存储所有消息记录 (Messages Array)
+│   │   └── useContactStore.ts  # 存储联系人列表与当前活跃会话 ID
+│   ├── lib/                    # 工具层
+│   │   └── dayjs-config.ts     # 格式化聊天时间 (今天、昨天、10:30)
+│   ├── types/                  # 类型定义
+│   │   └── chat.d.ts           # Message (id, content, senderId, timestamp)
+│   └── constants/              # 配置项
+│       └── mock-users.ts       # 模拟多个用户数据，方便测试切换
